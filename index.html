@@ -1,0 +1,483 @@
+<!doctype html><html lang=th><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TGK Bird Farm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7ef;color:#183c32;font:16px Tahoma,sans-serif}main{width:min(1150px,94%);margin:auto}header,section,.bar,nav{display:flex;align-items:center;gap:12px}header{padding:20px 0;font-size:21px;font-weight:bold}button,input,select{font:inherit;color:inherit;border:1px solid #dae3dc;border-radius:11px;background:white;padding:10px 15px;max-width:100%}button{cursor:pointer;font-weight:bold}button:hover,tr:hover td{background:#fff3ce}header button{margin-left:auto;font-size:14px}section{background:#104c3e;color:white;border-radius:23px;justify-content:space-between;overflow:hidden;padding-left:4%;height:180px}h1{margin:5px 0;font-size:clamp(23px,3vw,36px)}small{color:#ffe673;font-weight:bold;letter-spacing:2px}svg{width:41%;height:100%}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}#cards button{text-align:left;padding:18px;border:none;border-radius:18px;transition:transform .2s}#cards button:hover{transform:translateY(-3px)}strong{display:block;font-size:30px;margin-top:7px}nav{overflow:auto;white-space:nowrap;gap:4px}nav button{border:none;background:none}.active,.go,.go:hover{background:#12664e;color:white}article,dialog{background:white;border-radius:20px;border:1px solid #e5e9df;padding:20px}article{margin:15px 0}.bar{flex-wrap:wrap;margin-bottom:15px}h2{margin:0 auto 0 0;font-size:21px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:13px;border-bottom:1px solid #edf0ed}th{background:#f3f7f4;color:#517063;font-size:14px}td:first-child{font-weight:bold;color:#127356}tr{cursor:pointer}td button{padding:5px 10px;font-size:14px}dialog{width:min(650px,96%)}dialog::backdrop{background:#12382e88}#fields,#paper{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0}label{min-width:0;font-size:14px}label input{width:100%;margin-top:5px}footer{font-size:13px;padding-bottom:30px;color:#53695e}
+@media(max-width:730px){#cards{grid-template-columns:1fr 1fr;gap:8px}#cards button,article{padding:12px}section{height:145px}section div{min-width:55%}svg{width:45%}.bar input{width:100%}header{font-size:17px}button{padding:9px}strong{font-size:24px}}
+@media print{body{background:white}header,#sync,section,#cards,nav,footer,.bar{display:none}article{border:3px double;padding:40px}#paper{display:block}label{display:block;margin:15px;font-size:17px}input{border:none;width:auto!important}#paper h2{text-align:center}}
+#totals{display:flex;flex-wrap:wrap;gap:10px}#totals div{flex:1;padding:16px;border-radius:14px}#totals strong{font-size:22px}#tabs button:nth-child(2):not(.active){color:#086b4b;background:#dff5e5}#box p{font-size:14px;color:#52695e}.summaryBtn{background:#ffe16b;border-color:#eec747;color:#513806}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metrics div{border-radius:14px;padding:14px;background:#ffdfdb}.metrics div:nth-child(2){background:#ffe1c4}.metrics div:nth-child(3){background:#fff1ac}.metrics div:nth-child(4){background:#cdf3dd}.metrics strong{font-size:clamp(17px,4vw,24px);overflow-wrap:anywhere}.breakdown{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin-bottom:13px;overflow-wrap:anywhere}.breakdown meter{grid-column:1/-1;width:100%}#report p{color:#52695e}#report .bar{position:sticky;top:-20px;background:white;padding:10px 0}</style>
+<main><header>🦜 TGK Bird Farm<button disabled onclick="backup()">⇩ สำรองข้อมูล</button></header><a id="sheetLink" hidden target="_blank" rel="noopener" style="color:#12664e;float:right">เปิด Google Sheets ↗</a><div id="sync" role="status" style="margin-bottom:12px">กำลังโหลดข้อมูล…</div>
+<section><div><small>TGK • 2569</small><h1>ทะเบียนฟาร์มนก</h1>ภาพรวมการเพาะเลี้ยงและจำหน่าย</div>
+<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="225" cy="122" r="114" fill="#ffdf61"/>
+<path fill="#288566" d="M0 190Q0 100 73 64Q78 128 34 174Q69 118 116 129L80 190M294 190Q325 57 385 39Q389 107 338 153Q369 119 420 120V190"/>
+<path stroke="#6b4027" stroke-width="13" d="M39 201L380 144"/>
+<g id="bird"><path fill="#008575" d="M175 117L79 212L153 181L206 125"/>
+<path fill="#ff9221" d="M127 154Q151 118 151 71C152 4 240 10 236 70Q211 90 216 117Q207 174 127 154"/>
+<circle cx="194" cy="65" r="38" fill="#ff5b39"/><path fill="#ffca22" d="M152 82Q142 29 198 24Q224 26 232 52Q181 34 152 82"/>
+<circle cx="210" cy="61" r="13" fill="white"/><circle cx="212" cy="60" r="7" fill="#162c30"/><circle cx="214" cy="57" r="2" fill="white"/>
+<path fill="#213237" d="M231 60Q263 66 241 94Q238 79 222 78Z"/>
+<path fill="#15955a" d="M191 95Q205 146 106 171Q130 85 191 95"/>
+<path fill="#ffdb36" d="M191 95Q181 132 133 129Q146 80 191 95"/>
+<path stroke="#493a26" stroke-width="6" stroke-linecap="round" d="M180 156l4 13m8-13 4 11"/></g>
+<use href="#bird" transform="translate(435 42) scale(-.72 .72)"/></svg></section>
+<div id=cards></div><nav id=tabs></nav><article id=box></article>
+<footer>บันทึกใน Google Sheets <button disabled onclick="pushChanges()">ลองบันทึกอีกครั้ง</button>　<button disabled onclick="restore.click()">นำเข้าไฟล์สำรอง</button><input hidden type=file id=restore accept=".json"></footer></main>
+<dialog id="report" aria-labelledby="reportTitle"><div class="bar"><h2 id="reportTitle"></h2><button onclick="report.close()">ปิด ×</button></div><div id="reportBody"></div></dialog><dialog id=dlg><form id=editor><div class=bar><h2 id=titleText></h2><button type=button onclick="dlg.close()">×</button></div><div id=fields></div><button class=go>บันทึก</button> <button type=button id=del style="color:#bd3028">ลบรายการ</button></form></dialog>
+<style>
+@media screen {
+ body{background:#164da1}
+ header,footer,#sync,#sheetLink{color:white!important}
+ header button,footer button{color:#153660}
+ nav{background:white;border-radius:14px;padding:5px}
+ section,.active,.go,.go:hover{background:#082e69}
+}
+#birdDialog{width:min(430px,95%)}
+#birdDialog select,#birdDialog input{width:100%;margin:6px 0 14px}
+#birdNote{font-size:14px}
+</style>
+<dialog id="birdDialog"><form id="birdForm">
+<h2 id="birdTitle"></h2>
+<p id="birdNote"></p>
+<label>สถานะ<select id="birdStatus"><option>คงอยู่</option><option>ย้ายกรง</option><option>ตาย</option></select></label>
+<label id="targetLabel">กรงปลายทาง<input id="birdTarget" list="cageChoices" autocomplete="off"></label>
+<datalist id="cageChoices"></datalist>
+<button class="go">บันทึก</button> <button type="button" onclick="birdDialog.close()">ยกเลิก</button>
+</form></dialog>
+<style>
+#eggDialog{width:min(740px,96%);color:#153660}
+#eggDialog fieldset{border:1px solid #cddbee;border-radius:14px;margin:12px 0;padding:12px;min-width:0}
+#eggDialog legend{font-weight:bold;color:#164da1}
+#eggDialog select{padding:6px}
+#eggDialog input[type=checkbox]{width:auto;accent-color:#164da1}
+#eggDialog p{font-size:14px}
+.eggDates{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.eggDates span{min-width:90px}
+.eggBottom{position:sticky;bottom:-20px;background:white;padding:12px 0;border-top:1px solid #dae3ee}
+#fields details{grid-column:1/-1}
+#fields details label{display:inline-block;width:48%;margin:1%}
+</style>
+<dialog id="eggDialog"><form id="eggForm">
+<div class="bar"><h2 id="eggTitle"></h2><button type="button" onclick="eggDialog.close()">ปิด ×</button></div>
+<label>จำนวนไข่ (ฟอง) <select id="eggCount" onchange="resizeEggs()"></select></label>
+<p>วันคาดฟัก = วันออกไข่ + 24 วัน • เมื่อลูกนกฟักแล้ว ให้ติ๊กฟักเป็นตัวและตรวจวันเกิดก่อนบันทึก</p>
+<p id="legacyNote"></p>
+<div id="eggList"></div>
+<div class="eggBottom"><div id="eggSummary"></div><button class="go">บันทึกไข่และลูกนก</button> <button type="button" onclick="eggDialog.close()">ยกเลิก</button></div>
+</form></dialog>
+<script>
+const names=['ทะเบียนกรง','ลูกนกต่อยอด','ลูกนกเกิด','จำหน่าย','ใบรับรอง'],months='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split(' '),
+cols=[['กรง','รหัสตัวผู้','รหัสตัวเมีย','สายพันธุ์','เก็บทำพันธุ์','ลักษณะพิเศษ',...months.flatMap(m=>[m+' ออกไข่',m+' ฟักเป็นตัว'])],['ลำดับ','รหัสตัวผู้','ชื่อตัวผู้','รหัสตัวเมีย','ชื่อตัวเมีย','สายพันธุ์','วันเกิด','กรง','ลักษณะพิเศษ','เก็บทำพันธุ์','จำหน่าย'],['รหัสห่วงขา','กรง','ผู้','เมีย',...months.slice(1),'ผู้ซื้อ'],['ลำดับ','รหัสตัวผู้','รหัสตัวเมีย','สายพันธุ์','วันเกิด','กรง','ลักษณะพิเศษ','ผู้ซื้อ','วันที่ขาย','ราคา (บาท)','หมายเหตุ']]
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let db,t=0,idx,version,pending=false,sending=false,timer
+const statusLine=document.getElementById('sync')
+function save(d){
+ db=d;pending=true;statusLine.textContent='กำลังบันทึก…'
+ clearTimeout(timer);timer=setTimeout(pushChanges,450)
+}
+function pushChanges(){
+ if(sending||!pending)return
+ sending=true;pending=false
+ google.script.run.withSuccessHandler(v=>{
+  version=v.version;sending=false
+  if(v.url)document.getElementById('sheetLink').href=v.url
+  if(pending)pushChanges()
+  else statusLine.textContent=v.warning?'บันทึกข้อมูลแล้ว แต่รายงานยังไม่อัปเดต กรุณาโหลดใหม่ • '+v.warning:'บันทึกใน Google Sheets แล้ว ✓'
+ }).withFailureHandler(e=>{
+  clearTimeout(timer);sending=false;pending=true
+  statusLine.textContent='ยังไม่บันทึก • '+e.message
+ }).saveFarm(version,JSON.stringify(db))
+}
+window.onbeforeunload=e=>{if(sending||pending){e.preventDefault();e.returnValue=''}}
+function startFarm(){
+ if(!window.google?.script?.run){
+  const url='https://script.google.com/macros/s/AKfycbyMW1gKGEPGkxsdjIaPic3XJSnYReNrDeV7mdPU-qJTdupm9nIh214kRkNjYNFfHSqilA/exec'
+  const main=document.querySelector('main')
+  main.innerHTML='<header>🦜 TGK Bird Farm</header><section><div><small>TGK • GOOGLE SHEETS</small><h1>ทะเบียนฟาร์มนก</h1><a id="openFarm" style="display:inline-block;background:#ffda45;color:#183c32;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:bold">เปิดแอปออนไลน์ ↗</a></div></section><p>หาก Google ปิดกั้นการแสดงผลในกรอบ ให้กดเปิดแอปออนไลน์ด้านบน</p><iframe title="ทะเบียนฟาร์มนก TGK" style="width:100%;height:78vh;border:0;border-radius:16px;background:white"></iframe>'
+  document.getElementById('openFarm').href=url
+  main.querySelector('iframe').src=url
+  return
+ }
+ google.script.run.withSuccessHandler(result=>{
+  db=JSON.parse(result.json);version=result.version
+  const link=document.getElementById('sheetLink')
+  link.href=result.url;link.hidden=false
+  show(0);statusLine.textContent='เชื่อมต่อ Google Sheets แล้ว'
+  document.querySelectorAll('header button,footer button').forEach(b=>b.disabled=false)
+ }).withFailureHandler(e=>statusLine.textContent='โหลดไม่สำเร็จ • '+e.message).loadFarm()
+}
+
+names.push('รายรับ–รายจ่าย')
+cols[5]=['วันที่','ประเภท','รายการ','จำนวนเงิน (บาท)','หมายเหตุ']
+const baht=n=>'฿'+(n/100).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})
+function saleDate(v){
+ const m=v.trim().match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/)
+ if(!m)return v
+ return [m[3]>2400?m[3]-543:m[3],m[2].padStart(2,'0'),m[1].padStart(2,'0')].join('-')
+}
+function ledger(){
+ const entries=db[5].map((r,i)=>({r,i,sale:false}))
+ db[3].forEach((r,i)=>entries.push({r:[saleDate(r[8]),'รายรับ','ขายนก • '+(r[7]||'ไม่ระบุผู้ซื้อ'),r[9],'กรง '+(r[5]||'–')],i,sale:true}))
+ return entries.sort((a,b)=>b.r[0].localeCompare(a.r[0]))
+}
+let period=''
+function finance(){
+ box.innerHTML='<div class=bar><h2>รายรับ–รายจ่าย</h2><select id=periods aria-label="ช่วงเวลา" onchange="period=this.value;show(5)"><option value="">ทุกเดือน</option></select><button class=go onclick="edit(-1,0)">＋ รายรับ</button><button style="background:#c63732;color:white" onclick="edit(-1,1)">＋ รายจ่าย</button></div><div id=totals></div><p>รวมยอดจากทะเบียนจำหน่ายอัตโนมัติ แก้ไขยอดขายได้ที่รายการต้นทาง</p><div class=scroll><table id=accounts></table></div>'
+ const rows=ledger(), options=new Set(rows.map(x=>x.r[0].slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))
+ if(!options.has(period))period=''
+ for(const v of options)periods.add(new Option(months[+v.slice(5)-1]+' '+(+v.slice(0,4)+543),v))
+ periods.value=period
+ let income=0,cost=0
+ const body=rows.filter(x=>!period||x.r[0].startsWith(period+'-')).map(({r,i,sale})=>{
+  const plus=r[1]==='รายรับ', amount=Math.round(Number(r[3]||0)*100)
+  if(plus)income+=amount;else cost+=amount
+  const date=/^\d{4}-\d\d-\d\d$/.test(r[0])?r[0].slice(8)+'/'+r[0].slice(5,7)+'/'+(+r[0].slice(0,4)+543):r[0]
+  return '<tr><td>'+esc(date)+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[4])+'</td><td style="text-align:right;color:'+(plus?'#087353':'#bd3028')+'">'+(plus?'+':'−')+baht(amount)+'</td><td><button onclick="'+(sale?'show(3);':'')+'edit('+i+')">'+(sale?'ดูการขาย':'แก้ไข')+'</button></td></tr>'
+ }).join('')
+ totals.innerHTML=['รายรับ','รายจ่าย','คงเหลือ'].map((label,i)=>'<div style="background:'+['#dcf6e8','#ffe4df','#fff2b8'][i]+'">'+label+'<strong>'+baht([income,cost,income-cost][i])+'</strong></div>').join('')
+ accounts.innerHTML='<tr><th>วันที่</th><th>รายการ</th><th>หมายเหตุ</th><th style="text-align:right">จำนวนเงิน</th><th></th></tr>'+(body||'<tr><td colspan=5>ยังไม่มีรายการ</td></tr>')
+}
+function moneyFields(r,expense){
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'})
+ fields.innerHTML=cols[5].map((v,k)=>'<label>'+v+(k===1?'<select style="display:block;width:100%;margin-top:5px"><option>รายรับ</option><option>รายจ่าย</option></select>':'<input '+['type=date required','','required pattern=".*\\S.*"','type=number required min=0.01 max=999999999 step=0.01',''][k]+' value="'+esc(r[k]??(k===0?today:''))+'">')+'</label>').join('')
+ fields.querySelector('select').selectedIndex=r.length?Number(r[1]==='รายจ่าย'):expense
+}
+let summaryRows=[]
+function openSummary(){
+ const rows=summaryRows, size=rows.length
+ const countBy=fn=>rows.filter(fn).length
+ const sum=fn=>rows.reduce((s,r)=>s+fn(r),0)
+ const filled=v=>!!v?.trim()&&v.trim()!=='-'
+ const groups=new Map()
+ const add=(name,n=1)=>groups.set(name,(groups.get(name)||0)+n)
+ let stats=[],caption='',scope='',money=false
+ if(t<4)scope=q.value.trim()?'ผลการค้นหา “'+q.value.trim()+'”':'ทุกรายการ'
+ if(t===0){
+  const eggs=sum(r=>Number(r[4])),hatched=sum(r=>Number(r[5]))
+  scope+=' • '+(month.value===''?'ทุกเดือน':months[+month.value])+' '+(eggYear.value||'ทุกปี')
+  stats=[['จำนวนกรง',size],['มีรหัสครบคู่',countBy(r=>filled(r[1])&&filled(r[2]))],['ออกไข่ (ฟอง)',eggs],['ฟักเป็นตัว',hatched]]
+  caption='จำนวนกรงตามสายพันธุ์'
+  rows.forEach(r=>add(r[3]||'ไม่ระบุ'))
+ }else if(t===1){
+  stats=[['ลูกนกทั้งหมด',size],['มีรหัสตัวผู้',countBy(r=>filled(r[1]))],['มีรหัสตัวเมีย',countBy(r=>filled(r[3]))],['เก็บทำพันธุ์',sum(r=>Number(r[9])||0)]]
+  caption='จำนวนลูกนกตามกรง'
+  rows.forEach(r=>add('กรง '+(r[7]||'ไม่ระบุ')))
+ }else if(t===2){
+  stats=[['ลูกนกเกิด',size],['มีรหัสห่วงขา',countBy(r=>filled(r[0]))],['ระบุผู้ซื้อ',countBy(r=>filled(r[5]))],['ยังไม่ระบุผู้ซื้อ',countBy(r=>!filled(r[5]))]]
+  caption='จำนวนลูกนกตามเดือนเกิด'
+  rows.forEach(r=>add(months.find(m=>r[4].includes(m))||'ไม่ระบุเดือน'))
+ }else if(t===3){
+  const total=sum(r=>Math.round(Number(r[9]||0)*100))
+  stats=[['รายการขาย',size],['ยอดขาย',baht(total)],['เฉลี่ยต่อรายการ',baht(size?Math.round(total/size):0)],['ผู้ซื้อที่ระบุชื่อ',new Set(rows.map(r=>r[7].trim()).filter(filled)).size]]
+  caption='ยอดขายตามผู้ซื้อ';money=true
+  rows.forEach(r=>add(r[7].trim()||'ไม่ระบุ',Math.round(Number(r[9]||0)*100)))
+ }else if(t===4){
+  const items=db[4].slice(1).filter((r,i)=>i!==8)
+  const missing=items.filter(r=>!filled(r[1]))
+  scope='ใบรับรองฉบับปัจจุบัน'
+  stats=[['ช่องข้อมูล',items.length],['กรอกแล้ว',items.length-missing.length],['ยังว่าง',missing.length]]
+  caption=missing.length?'ข้อมูลที่ยังไม่ได้กรอก':'กรอกข้อมูลครบทุกช่องแล้ว'
+  missing.forEach(r=>add(r[0],0))
+ }else{
+  scope=periods.selectedOptions[0].textContent
+  const list=ledger().filter(x=>!period||x.r[0].startsWith(period+'-'))
+  let income=0,expense=0
+  for(const {r,sale} of list){
+   const plus=r[1]==='รายรับ',value=Math.round(Number(r[3]||0)*100)
+   if(plus)income+=value;else expense+=value
+   add(sale?'รายรับจากการขายนก':plus?'รายรับอื่น':'รายจ่ายทั้งหมด',value)
+  }
+  stats=[['รายการ',list.length],['รายรับ',baht(income)],['รายจ่าย',baht(expense)],['คงเหลือ',baht(income-expense)]]
+  caption='ยอดรวมตามประเภท';money=true
+ }
+ const max=Math.max(1,...groups.values())
+ const detail=[...groups].sort((a,b)=>b[1]-a[1]).map(([label,value])=>'<div class="breakdown"><span>'+esc(label)+'</span><b>'+(t===4?'ยังว่าง':money?baht(value):value.toLocaleString('th-TH'))+'</b>'+(t===4?'':'<meter min="0" max="'+max+'" value="'+value+'"></meter>')+'</div>').join('')
+ reportTitle.textContent='สรุป'+names[t]
+ reportBody.innerHTML='<p>'+esc(scope)+'</p><div class="metrics">'+stats.map(([k,v])=>'<div>'+k+'<strong>'+esc(v)+'</strong></div>').join('')+'</div><h3>'+caption+'</h3>'+(detail||(t===4?'':'ไม่มีรายการในช่วงที่เลือก'))
+ report.showModal();report.scrollTop=0
+}
+function show(n){
+ renderPage(n)
+ if(n===6)return
+ box.querySelector('.bar h2').insertAdjacentHTML('afterend','<button class="summaryBtn" onclick="openSummary()">▥ สรุป</button>')
+}
+
+function renderPage(n){
+db[5]??=[]
+t=n
+cards.innerHTML=['กรงในทะเบียน','ลูกนกต่อยอด','บันทึกลูกนกเกิด','ยอดขายรวม'].map((v,i)=>'<button onclick="show('+i+')" style="background:'+['#e94240','#ff893b','#ffda45','#14815d'][i]+';color:'+['white','#452407','#493806','white'][i]+'">'+v+' ↗<strong>'+(i===3?'฿'+db[3].reduce((a,r)=>a+Number(r[9]||0),0).toLocaleString():db[i].length+[' กรง',' ตัว',' รายการ'][i])+'</strong></button>').join('')
+db[6]??=[]
+tabs.innerHTML=[0,5,6,1,2,3,4].map(i=>'<button class="'+(i===t?'active':'')+'" onclick="show('+i+')">'+names[i]+'</button>').join('')
+if(t===6)return birdPage()
+if(t===5)return finance()
+if(t===4){box.innerHTML='<div class=bar><h2>ใบรับรอง</h2><button class=go onclick="print()">พิมพ์ / PDF</button></div><div id=paper><h2 style="grid-column:1/-1">'+esc(db[4][0][0])+'</h2>'+db[4].slice(1).map(([k,v],i)=>'<label>'+esc(k)+' <input value="'+esc(v)+'" oninput="db[4]['+(i+1)+'][1]=this.value;save(db)"></label>').join('')+'</div>';return}
+box.innerHTML='<div class=bar><h2>'+names[t]+' <span id=count></span></h2><input id=q placeholder="ค้นหาในทะเบียน…" oninput="draw()">'+(t===0?'<select id=eggYear onchange="draw()"><option value="">ทุกปี</option>'+yearOptions()+'</select><select id=month onchange="draw()"><option value="">ทุกเดือน</option>'+months.map((m,i)=>'<option value="'+i+'">'+m+'</option>').join('')+'</select>':'')+'<button class=go onclick="edit(-1)">＋ เพิ่มรายการ</button></div><div class=scroll><table id=grid></table></div>'
+draw()}
+function draw(){summaryRows=[];
+let head=t===0?[...cols[0].slice(0,4),'ออกไข่','ฟักเป็นตัว','ลักษณะพิเศษ']:t===2?[...cols[2].slice(0,4),'วันเกิด (พ.ศ.)','ผู้ซื้อ']:cols[t],num=0
+let body=db[t].map((r,i)=>{
+let a=r.slice(0,head.length)
+if(t===0)a=[...r.slice(0,4),cageTotal(r,0,month.value,eggYear.value),cageTotal(r,1,month.value,eggYear.value),r[5]]
+if(t===2)a=[...r.slice(0,4),linkedChick(r)?thaiDay(r[16]):r.slice(4,15).map((v,k)=>v?v+' '+months[k+1]+' 2569':'').filter(Boolean).join(', '),r[15]]
+if(![...r.slice(0,cols[t].length),...a].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))return ''
+summaryRows.push(a);num++
+const cells=a.map(v=>'<td>'+(esc(v)||'–')+'</td>')
+if(t===0)for(const j of [4,5])cells[j]='<td><button class="go" onclick="event.stopPropagation();editEggs('+i+')">'+(a[j]||0)+(j===4?' ฟอง':' ตัว')+' ✎</button></td>'
+return '<tr onclick="edit('+i+')">'+cells.join('')+'<td><button>แก้ไข</button></td></tr>'}).join('')
+count.textContent='('+num+')'
+grid.innerHTML='<tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'<th></th></tr>'+body
+if(!num)grid.innerHTML+='<tr><td colspan="12">ไม่พบรายการ</td></tr>'}
+// Live birds come from cage slots. Keep moved and deceased records in db[6].
+names[6]='ทะเบียนนกในฟาร์ม'
+cols[6]=['รหัสนก','เพศ','สถานะ','กรงล่าสุด','กรงเดิม','สายพันธุ์']
+const sexes=['','ตัวผู้','ตัวเมีย']
+function slotRecord(row,k){
+ return db[6].find(r=>r[2]==='ย้ายกรง'&&r[0]===row[k]&&r[1]===sexes[k]&&r[3]===row[0])
+}
+function listBirds(){
+ const birds=[]
+ for(const row of db[0])for(const k of [1,2]){
+  if(!row[k].trim())continue
+  const record=slotRecord(row,k)
+  const dead=/\s+ตาย\s*$/.test(row[k])
+  birds.push({row,k,record,id:row[k].replace(/\s+ตาย\s*$/,''),status:dead?'ตาย':record?'ย้ายกรง':'คงอยู่',cage:row[0],breed:record?.[5]||row[3]})
+ }
+ for(const record of db[6])if(record[2]==='ตาย'){
+  birds.push({record,k:sexes.indexOf(record[1]),id:record[0],status:'ตาย',cage:record[3],breed:record[5]})
+ }
+ return birds
+}
+let birdRows
+function birdPage(search='',filter=''){
+ birdRows=listBirds()
+ box.innerHTML='<div class="bar"><h2>ทะเบียนนกในฟาร์ม <span id="birdCount"></span></h2><input id="birdSearch" placeholder="ค้นหารหัสนกหรือกรง" oninput="drawBirds()"><select id="birdFilter" onchange="drawBirds()"><option value="">ทุกสถานะ</option><option>คงอยู่</option><option>ย้ายกรง</option><option>ตาย</option></select></div><div class="scroll"><table><thead><tr><th>รหัสนก</th><th>เพศ</th><th>กรงล่าสุด</th><th>สถานะ</th><th>จัดการ</th><th>สายพันธุ์</th><th>กรงเดิม</th></tr></thead><tbody id="birdBody"></tbody></table></div>'
+ birdSearch.value=search;birdFilter.value=filter;drawBirds()
+}
+function drawBirds(){
+ let count=0
+ birdBody.innerHTML=birdRows.map((b,i)=>{
+  const values=[b.id,sexes[b.k],b.cage,b.status,b.breed,b.record?.[4]]
+  if(birdFilter.value&&birdFilter.value!==b.status||!values.join(' ').toLowerCase().includes(birdSearch.value.trim().toLowerCase()))return ''
+  count++
+  const cells=values.map(v=>'<td>'+(esc(v)||'–')+'</td>')
+  cells.splice(4,0,'<td><button class="go">แก้ไข</button></td>')
+  return '<tr onclick="editBird('+i+')">'+cells.join('')+'</tr>'
+ }).join('')||'<tr><td colspan="7">ไม่พบรายการ</td></tr>'
+ birdCount.textContent='('+count+' ตัว)'
+}
+function editBird(i){
+ const b=birdRows[i]
+ birdTitle.textContent=b.id+' • '+sexes[b.k]+' • กรง '+b.cage
+ birdStatus.value=b.status
+ cageChoices.innerHTML=db[0].filter(r=>!r[b.k].trim()&&r!==b.row).map(r=>'<option value="'+esc(r[0])+'"></option>').join('')
+ birdTarget.value=''
+ birdStatus.onchange=()=>{
+  targetLabel.hidden=birdStatus.value!=='ย้ายกรง'&&(birdStatus.value==='ตาย'||!!b.row)
+  birdTarget.required=!targetLabel.hidden
+  birdNote.textContent=birdStatus.value==='ตาย'?'เมื่อบันทึก จะนำรหัสออกจากกรงและเก็บประวัติในทะเบียนนก':'เปลี่ยนเฉพาะนกตัวนี้ ข้อมูลการเพาะเลี้ยงยังอยู่ที่กรงเดิม'
+ }
+ birdStatus.onchange()
+ if(!b.row)birdTarget.value=b.cage
+ birdForm.onsubmit=e=>{
+  e.preventDefault()
+  if(updateBird(b,birdStatus.value,birdTarget.value.trim())){
+   save(db);birdDialog.close();birdPage(birdSearch.value,birdFilter.value)
+  }
+ }
+ birdDialog.showModal()
+}
+function updateBird(b,status,target){
+ const {row,k,record,id,cage,breed}=b
+ let dest=row
+ if(status==='ย้ายกรง'||(!row&&status==='คงอยู่')){
+  const matches=db[0].filter(r=>r[0].trim().toLowerCase()===target.toLowerCase())
+  if(!target||matches.length!==1)return alert('กรุณาเลือกเลขกรงที่มีอยู่และไม่ซ้ำในทะเบียนกรง')
+  dest=matches[0]
+  if(dest===row||status==='ย้ายกรง'&&dest[0]===cage)return alert('กรุณาเลือกกรงอื่น')
+  if(dest[k].trim())return alert('กรงนี้มี'+sexes[k]+' อยู่แล้ว')
+ }
+ if(status==='ตาย'&&b.status!=='ตาย'&&!confirm('ยืนยันบันทึกว่า '+id+' ตาย และนำออกจากกรง '+cage+' หรือไม่'))return false
+ if(record)db[6].splice(db[6].indexOf(record),1)
+ if(row)row[k]=''
+ if(status==='ตาย'){
+  db[6].push([id,sexes[k],status,cage,record?.[4]||'',breed])
+ }else{
+  dest[k]=id
+  if(status==='ย้ายกรง')db[6].push([id,sexes[k],status,dest[0],cage,breed])
+ }
+ return true
+}
+function syncCageEdit(old,next){
+ if(!old)return
+ for(const k of [1,2]){
+  const record=slotRecord(old,k)
+  if(!record)continue
+  if(next&&next[k]===old[k])record[3]=next[0]
+  else db[6].splice(db[6].indexOf(record),1)
+ }
+}
+// Dates are stored as ISO calendar days. UTC arithmetic avoids timezone shifts.
+function plus24(date){
+ const day=new Date(date+'T00:00:00Z')
+ day.setUTCDate(day.getUTCDate()+24)
+ return day.toISOString().slice(0,10)
+}
+function thaiDay(date){
+ if(!date)return '–'
+ const [y,m,d]=date.split('-').map(Number)
+ return d+' '+months[m-1]+' '+(y+543)
+}
+function eggsOf(row){return row[30]?JSON.parse(row[30]):[]}
+function validEggData(rows){
+ const validDay=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d
+ const keys=new Set()
+ return rows.every(row=>{
+  const eggs=eggsOf(row)
+  return Array.isArray(eggs)&&eggs.length<=10&&eggs.every(e=>{
+   if(typeof e.key!=='string'||!e.key.startsWith('egg:')||keys.has(e.key))return false
+   keys.add(e.key)
+   return validDay(e.laid)&&(e.born===''||validDay(e.born)&&e.born>=e.laid)&&typeof e.ring==='string'
+  })
+ })
+}
+function linkedChick(row){return !!row?.[17]?.startsWith('egg:')}
+function cageTotal(row,j,selected,year){
+ let total=0
+ if(!year||year==="2569")for(let m=0;m<12;m++)if(selected===''||+selected===m)total+=Number(row[6+2*m+j]||0)
+ for(const egg of eggsOf(row)){
+  const date=j?egg.born:egg.laid
+  if(date&&(!year||+date.slice(0,4)+543===+year)&&(selected===''||+date.slice(5,7)===+selected+1))total++
+ }
+ return total||''
+}
+function nextRing(cage,used){
+ const number=cage.trim().replace(/^TGK\s*/i,'')
+ const base='TGK '+(/^\d+$/.test(number)?number.padStart(3,'0'):number)
+ let ring=base,n=1
+ while(used.has(ring.replace(/\s/g,'').toUpperCase()))ring=base+'-'+String(++n).padStart(2,'0')
+ used.add(ring.replace(/\s/g,'').toUpperCase())
+ return ring
+}
+let eggIndex,eggDraft
+function optionsFor(start,end,value,label){
+ let result=''
+ for(let n=start;n<=end;n++)result+='<option value="'+n+'"'+(n===value?' selected':'')+'>'+label(n)+'</option>'
+ return result
+}
+function dateFields(i,key,title,date){
+ const [year,m,d]=date.split('-').map(Number)
+ const y=new Date().getFullYear()
+ const last=new Date(Date.UTC(year,m,0)).getUTCDate()
+ const select=(name,options)=>'<select aria-label="'+title+' '+name+'" onchange="changeEggDate('+i+',\''+key+'\',this)">'+options+'</select>'
+ return '<div class="eggDates"><span>'+title+'</span>'+select('วัน',optionsFor(1,last,d,n=>n))+select('เดือน',optionsFor(1,12,m,n=>months[n-1]))+select('ปี พ.ศ.',optionsFor(Math.min(year,y-100),Math.max(year,y+10),year,n=>'พ.ศ. '+(n+543)))+'</div>'
+}
+function changeEggDate(i,key,input){
+ const [d,m,y]=Array.from(input.parentElement.querySelectorAll('select'),el=>+el.value)
+ const day=Math.min(d,new Date(Date.UTC(y,m,0)).getUTCDate())
+ const egg=eggDraft[i],auto=egg.born===plus24(egg.laid)
+ egg[key]=new Date(Date.UTC(y,m-1,day)).toISOString().slice(0,10)
+ if(key==='laid'&&auto)egg.born=plus24(egg.laid)
+ renderEggs()
+}
+function editEggs(i){
+ const row=db[0][i]
+ if(!row[0].trim())return alert('กรุณาระบุเลขกรงก่อน')
+ eggIndex=i;eggDraft=eggsOf(row)
+ eggTitle.textContent='ออกไข่และฟักเป็นตัว • กรง '+row[0]
+ eggCount.innerHTML=optionsFor(0,10,eggDraft.length,n=>n)
+ legacyNote.textContent=row.slice(6,30).some(Boolean)?'กรงนี้มียอดเดิมรายเดือนอยู่แล้ว กรอกเฉพาะไข่ใหม่ หรือปรับลดยอดเดิมในหน้าแก้ไขกรงเพื่อไม่ให้นับซ้ำ':''
+ renderEggs();eggDialog.showModal();eggDialog.scrollTop=0
+}
+function resizeEggs(){
+ while(eggDraft.length<+eggCount.value)eggDraft.push({laid:new Date(Date.now()+7*3600000).toISOString().slice(0,10),born:'',key:'egg:'+crypto.randomUUID()})
+ renderEggs()
+}
+function activeEggs(){return eggDraft.slice(0,+eggCount.value)}
+function toggleEgg(i,checked){
+ const egg=eggDraft[i]
+ egg.born=checked?plus24(egg.laid):''
+ renderEggs()
+}
+function renderEggs(){
+ const eggs=activeEggs()
+ const used=new Set(db[2].map(r=>r[0].replace(/\s/g,'').toUpperCase()))
+ eggList.innerHTML=eggs.map((egg,i)=>{
+  const chick=db[2].find(r=>r[17]===egg.key)
+  egg.ring=egg.born?(chick?.[0]||nextRing(db[0][eggIndex][0],used)):''
+  return '<fieldset><legend>ฟองที่ '+(i+1)+'</legend>'+dateFields(i,'laid','วันออกไข่',egg.laid)+
+   '<p>คาดว่าฟัก <b>'+thaiDay(plus24(egg.laid))+'</b></p><label><input type="checkbox" onchange="toggleEgg('+i+',this.checked)" '+(egg.born?'checked':'')+'> ฟักเป็นตัว</label>'+
+   (egg.born?' • ห่วงขา <b>'+esc(egg.ring)+'</b>'+dateFields(i,'born','วันเกิด',egg.born):'')+'</fieldset>'
+ }).join('')
+ eggSummary.textContent='ออกไข่ '+eggs.length+' ฟอง • ฟักเป็นตัว '+eggs.filter(e=>e.born).length+' ตัว'
+}
+function commitEggs(row,eggs){
+ if(eggs.length>10||eggs.some(e=>e.born&&e.born<e.laid))return alert('กรุณาตรวจจำนวนไข่และวันเกิด วันเกิดต้องไม่ก่อนวันออกไข่')
+ const old=eggsOf(row)
+ const removed=old.filter(e=>e.born&&!eggs.some(n=>n.key===e.key&&n.born))
+ const lost=db[2].filter(r=>removed.some(e=>e.key===r[17]))
+ if(lost.some(r=>r[2]||r[3]||r[15]))return alert('ลูกนกมีข้อมูลเพศหรือผู้ซื้อแล้ว กรุณาตรวจสอบทะเบียนลูกนกก่อนยกเลิก')
+ if((lost.length||old.length>eggs.length)&&!confirm('ยืนยันลบข้อมูลไข่หรือยกเลิกการฟักที่เลือก? รายการลูกนกที่จะลบ '+(lost.map(r=>r[0]).join(', ')||'ไม่มี')))return false
+ db[2]=db[2].filter(r=>!lost.includes(r))
+ for(const egg of eggs)if(egg.born){
+  let chick=db[2].find(r=>r[17]===egg.key)
+  if(!chick){chick=Array(18).fill('');db[2].push(chick)}
+  chick[0]=egg.ring;chick[1]=row[0];chick[16]=egg.born;chick[17]=egg.key
+ }
+ row[30]=JSON.stringify(eggs)
+ return true
+}
+eggForm.onsubmit=e=>{
+ e.preventDefault()
+ if(!commitEggs(db[0][eggIndex],activeEggs()))return
+ const search=q.value,year=eggYear.value,selected=month.value
+ save(db);eggDialog.close();show(0)
+ q.value=search;eggYear.value=year;month.value=selected;draw()
+}
+function yearOptions(){
+ const years=new Set([2569])
+ for(const row of db[0])for(const egg of eggsOf(row))for(const date of [egg.laid,egg.born])if(date)years.add(+date.slice(0,4)+543)
+ return [...years].sort().map(y=>'<option value="'+y+'">พ.ศ. '+y+'</option>').join('')
+}
+function edit(i,expense=0){
+ idx=i
+ const r=db[t][i]||[],linked=t===2&&linkedChick(r)
+ titleText.textContent=(i<0?'เพิ่ม • ':'แก้ไข • ')+names[t]
+ if(t===5)moneyFields(r,expense)
+ else{
+  const inputs=cols[t].map((v,k)=>'<label>'+v+'<input '+((!t&&k>=6)||(t===3&&k===9)?'type=number min=0 step="'+(t===3?'0.01':'1')+'"':'')+' value="'+esc(r[k])+'"></label>')
+  if(t===0){
+   fields.innerHTML=inputs.slice(0,6).join('')+(i>=0?'<button type="button" onclick="dlg.close();editEggs('+i+')">ออกไข่ / ฟักเป็นตัว</button>':'<p>บันทึกกรงก่อนเพิ่มไข่</p>')+
+    (r.slice(6,30).some(Boolean)?'<details><summary>แก้ไขยอดเดิมรายเดือน พ.ศ. 2569</summary>'+inputs.slice(6).join('')+'</details>':'')
+  }else if(linked){
+   fields.innerHTML='<p style="grid-column:1/-1">'+esc(r[0])+' • กรง '+esc(r[1])+' • เกิด '+thaiDay(r[16])+'<br>แก้ไขวันเกิดหรือยกเลิกการฟักได้ที่ทะเบียนกรง</p>'+inputs[2]+inputs[3]+inputs[15]
+  }else fields.innerHTML=inputs.join('')
+ }
+ del.hidden=i<0||linked||(t===0&&eggsOf(r).length>0)
+ dlg.showModal();dlg.scrollTop=0
+}
+editor.onsubmit=e=>{
+ e.preventDefault()
+ let a=Array.from(fields.querySelectorAll('input,select'),x=>x.value.trim())
+ const old=db[t][idx]
+ if(t===2&&linkedChick(old)){
+  const copy=old.slice()
+  ;[copy[2],copy[3],copy[15]]=a
+  a=copy
+ }else if(!a.some(Boolean))return alert('กรุณากรอกข้อมูล')
+ if(t===5)period=period?a[0].slice(0,7):''
+ if(t===0){
+  if(!a[0])return alert('กรุณาระบุเลขกรง')
+  while(a.length<30)a.push('')
+  if(old?.[30]){
+   a.push(...old.slice(30))
+   const keys=new Set(eggsOf(old).map(e=>e.key))
+   for(const chick of db[2])if(keys.has(chick[17]))chick[1]=a[0]
+  }
+  syncCageEdit(old,a)
+ }
+ db[t][idx<0?db[t].length:idx]=a
+ save(db);dlg.close();show(t)
+}
+del.onclick=()=>{if(confirm('ลบรายการนี้หรือไม่')){if(t===0)syncCageEdit(db[0][idx]);db[t].splice(idx,1);save(db);dlg.close();show(t)}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='TGK-2569.json';a.click()}
+restore.onchange=async()=>{try{let d=JSON.parse(await restore.files[0].text());if(!Array.isArray(d)||![5,6,7].includes(d.length)||d[4].length!==11||!d.every((s,i)=>Array.isArray(s)&&s.every(r=>Array.isArray(r)&&r.length>=(i===4?2:cols[i].length)&&r.every(v=>typeof v==='string'))))throw Error();if(!validEggData(d[0]))throw Error();if(confirm('แทนที่ข้อมูลปัจจุบันด้วยไฟล์สำรองนี้หรือไม่')){d[5]??=[];save(d);show(t)}}catch{alert('ไฟล์สำรองไม่ถูกต้อง')}restore.value=''}
+startFarm()
+</script></html>
